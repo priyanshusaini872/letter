@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Softest Pillow 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<style>
+  body {
+    background: linear-gradient(135deg, #fff0f6, #ffe6ec);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+    color: #4a3c4c;
+  }
+  .container {
+    background: #fff7fb;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 320px;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+  }
+  h2 {
+    color: #ff9bb3;
+    margin-bottom: 5px;
+  }
+  .envelope {
+    width: 240px;
+    height: 140px;
+    margin: 0 auto 15px;
+    background: linear-gradient(to bottom, #ffd6e5, #ffc0d4);
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+    perspective: 1000px;
+  }
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    background: #ffb8cc;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    transform-origin: top;
+    transition: transform 0.8s ease;
+  }
+  .letter {
+    display: none;
+    text-align: left;
+    background: white;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+    line-height: 1.5;
+  }
+  .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 16px;
+    background: #ff9bb3;
+    animation: blink 0.7s infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  button {
+    background: #ff9bb3;
+    border: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .hearts {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-250px); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>For My Softest Pillow 💕</h2>
+  <p>My Love in Pixels</p>
+  <div class="envelope" id="envelope">
+    <div class="flap" id="flap"></div>
+  </div>
+  <div class="letter" id="letter"></div>
+  <button id="openBtn">Open Letter 💌</button>
+</div>
+
+<script>
+const openBtn = document.getElementById('openBtn');
+const flap = document.getElementById('flap');
+const letter = document.getElementById('letter');
+
+const MESSAGE = `Even miles apart, I still feel you beside me — your warmth, your laughter, your calm.
+Every second without you feels slower than time itself.
+I will run through the distance, faster than you're imagining, just to hold you again.
+You've turned my ordinary days into something worth waiting for.
+Until we meet again, this letter carries the hug I love you meri jaan. 💌`;
+
+openBtn.addEventListener('click', () => {
+  flap.style.transform = 'rotateX(180deg)';
+  setTimeout(() => {
+    letter.style.display = 'block';
+    typeWriter();
+    spawnHearts();
+  }, 600);
+});
+
+let i = 0;
+function typeWriter() {
+  if (i < MESSAGE.length) {
+    letter.innerHTML = MESSAGE.substring(0, i+1) + '<span class="cursor"></span>';
+    i++;
+    setTimeout(typeWriter, 35);
+  } else {
+    letter.innerHTML = MESSAGE;
+  }
+}
+
+function spawnHearts() {
+  for (let j = 0; j < 10; j++) {
+    const heart = document.createElement('div');
+    heart.className = 'hearts';
+    heart.textContent = '💖';
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.bottom = '0px';
+    heart.style.animationDelay = Math.random() * 2 + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+}
+</script>
+</body>
+</html>
